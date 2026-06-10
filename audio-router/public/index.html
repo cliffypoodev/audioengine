@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio Router</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0f1117;
+      color: #e1e4e8;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+    .container { max-width: 640px; width: 100%; }
+    h1 { font-size: 28px; margin-bottom: 8px; color: #58a6ff; }
+    .subtitle { color: #8b949e; font-size: 14px; margin-bottom: 32px; }
+    .card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .card h2 { font-size: 16px; margin-bottom: 12px; color: #c9d1d9; }
+    .status { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+    .dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: #f0883e;
+    }
+    .dot.ok { background: #3fb950; }
+    .dot.err { background: #f85149; }
+    .engine-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .engine-tag {
+      background: #21262d;
+      border: 1px solid #30363d;
+      border-radius: 16px;
+      padding: 4px 12px;
+      font-size: 13px;
+      color: #8b949e;
+    }
+    label { display: block; font-size: 13px; color: #8b949e; margin-bottom: 6px; }
+    textarea, select {
+      width: 100%;
+      background: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      color: #e1e4e8;
+      font-family: inherit;
+      font-size: 14px;
+      padding: 10px 12px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    textarea:focus, select:focus { border-color: #58a6ff; }
+    textarea { resize: vertical; min-height: 80px; }
+    select { cursor: pointer; }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background: #238636;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+      margin-top: 12px;
+    }
+    .btn:hover { background: #2ea043; }
+    .btn:disabled { background: #30363d; color: #8b949e; cursor: not-allowed; }
+    .output {
+      background: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 14px;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 13px;
+      color: #c9d1d9;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 300px;
+      overflow-y: auto;
+      display: none;
+    }
+    .output.show { display: block; }
+    .output.error { border-color: #f85149; color: #f85149; }
+    .output.success { border-color: #3fb950; color: #3fb950; }
+    .row { display: flex; gap: 12px; }
+    .row > * { flex: 1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎵 Audio Router</h1>
+    <p class="subtitle">Vendor-agnostic audio generation orchestration server</p>
+
+    <!-- Status -->
+    <div class="card">
+      <h2>Service Status</h2>
+      <div class="status">
+        <span class="dot" id="statusDot"></span>
+        <span id="statusText">Checking...</span>
+      </div>
+    </div>
+
+    <!-- Engines -->
+    <div class="card">
+      <h2>Available Engines</h2>
+      <div class="engine-list" id="engineList">
+        <span class="engine-tag">Loading...</span>
+      </div>
+    </div>
+
+    <!-- Generate -->
+    <div class="card">
+      <h2>Generate Audio</h2>
+      <label for="prompt">Prompt</label>
+      <textarea id="prompt" placeholder="Describe the audio you want to generate..."></textarea>
+
+      <div class="row" style="margin-top: 12px;">
+        <div>
+          <label for="engine">Engine</label>
+          <select id="engine">
+            <option value="">Select engine...</option>
+          </select>
+        </div>
+        <div>
+          <label for="style">Style</label>
+          <input id="style" type="text" placeholder="e.g. acoustic, electronic"
+            style="width:100%;background:#0d1117;border:1px solid #30363d;border-radius:6px;color:#e1e4e8;font-size:14px;padding:10px 12px;outline:none;" />
+        </div>
+      </div>
+
+      <div class="row" style="margin-top: 12px;">
+        <div>
+          <label for="mode">Mode</label>
+          <select id="mode">
+            <option value="local">Local</option>
+            <option value="remote">Remote</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn" id="generateBtn" disabled>Generate</button>
+    </div>
+
+    <!-- Output -->
+    <div class="card">
+      <h2>Response</h2>
+      <pre class="output" id="output"></pre>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

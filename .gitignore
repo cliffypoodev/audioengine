@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+
+# Model checkpoints (too large for GitHub)
+ace-engine/checkpoints/
+levo2/checkpoints/
+yue/checkpoints/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+!requirements*.txt
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+
+# Environment & secrets
+.env
+.env.local
+.env.production
+
+# Data & logs
+*.db
+*.sqlite
+*.log
+logs/
+ace-ui/server/data/
+ace-ui/server/public/audio/
+audio-router/logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
